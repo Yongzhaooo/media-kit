@@ -163,6 +163,8 @@ gboolean texture_gl_populate_texture(FlTextureGL* texture,
       if (!first_frame) {
         glDeleteTextures(1, &self->mpv_texture);
         glDeleteFramebuffers(1, &self->fbo);
+        glDeleteTextures(1, &self->export_texture);
+        glDeleteFramebuffers(1, &self->export_fbo);
         if (self->egl_image != EGL_NO_IMAGE_KHR) {
           eglDestroyImageKHR(egl_display, self->egl_image);
         }
